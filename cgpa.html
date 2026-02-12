@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College CGPA Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+            padding: 20px;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        #result {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>College CGPA Calculator</h2>
+
+<table id="cgpaTable">
+    <tr>
+        <th>Subject</th>
+        <th>Credits</th>
+        <th>Grade</th>
+    </tr>
+    <tr>
+        <td><input type="text" placeholder="Subject 1"></td>
+        <td><input type="number" min="1"></td>
+        <td>
+            <select>
+                <option value="10">O (10)</option>
+                <option value="9">A+ (9)</option>
+                <option value="8">A (8)</option>
+                <option value="7">B+ (7)</option>
+                <option value="6">B (6)</option>
+                <option value="5">C (5)</option>
+                <option value="4">P (4)</option>
+                <option value="0">F (0)</option>
+            </select>
+        </td>
+    </tr>
+</table>
+
+<button onclick="addRow()">Add Subject</button>
+<button onclick="calculateCGPA()">Calculate CGPA</button>
+
+<div id="result"></div>
+
+<script>
+
+function addRow() {
+    let table = document.getElementById("cgpaTable");
+    let row = table.insertRow(-1);
+
+    row.innerHTML = `
+        <td><input type="text" placeholder="Subject"></td>
+        <td><input type="number" min="1"></td>
+        <td>
+            <select>
+                <option value="10">O (10)</option>
+                <option value="9">A+ (9)</option>
+                <option value="8">A (8)</option>
+                <option value="7">B+ (7)</option>
+                <option value="6">B (6)</option>
+                <option value="5">C (5)</option>
+                <option value="4">P (4)</option>
+                <option value="0">F (0)</option>
+            </select>
+        </td>
+    `;
+}
+
+function calculateCGPA() {
+
+    let table = document.getElementById("cgpaTable");
+    let rows = table.rows;
+
+    let totalCredits = 0;
+    let totalPoints = 0;
+
+    for (let i = 1; i < rows.length; i++) {
+        let credits = rows[i].cells[1].children[0].value;
+        let grade = rows[i].cells[2].children[0].value;
+
+        if (credits !== "") {
+            totalCredits += parseFloat(credits);
+            totalPoints += credits * grade;
+        }
+    }
+
+    if (totalCredits === 0) {
+        document.getElementById("result").innerText = "Please enter valid data!";
+        return;
+    }
+
+    let cgpa = totalPoints / totalCredits;
+
+    document.getElementById("result").innerText =
+        "Your CGPA is: " + cgpa.toFixed(2);
+}
+
+</script>
+
+</body>
+</html>
